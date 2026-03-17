@@ -11,6 +11,12 @@ export class ProdutoController {
   findAll(): Promise<Produto[]> {
     return this.produtoService.findAll();
   }
+  
+ @Get('/nome/:nome')
+  @HttpCode(HttpStatus.OK)
+  findByTitulo(@Param('nome') nome: string): Promise<Produto[]> {
+    return this.produtoService.findByNome(nome);
+  }
 
   @Get('/:id')
   @HttpCode(HttpStatus.OK)
@@ -18,12 +24,7 @@ export class ProdutoController {
     return this.produtoService.findById(id);
   }
 
-  @Get('/nome/:nome')
-  @HttpCode(HttpStatus.OK)
-  findByTitulo(@Param('nome') nome: string): Promise<Produto[]> {
-    return this.produtoService.findByNome(nome);
-  }
-
+  
   @Post()
   @HttpCode(HttpStatus.CREATED)
   post(@Body() produto: Produto): Promise<Produto> {
